@@ -206,6 +206,21 @@ input:hover,select:hover{border-color:var(--mute)}
 .dl2 b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .dl2 b.u{color:var(--bad)}
 .dl2 span{color:var(--mute);font-size:12.5px;display:block}
+.evs{padding:26px 0;border-bottom:1px solid var(--line)}
+.evh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px}
+.evh h2{font-size:17px;font-weight:700;margin-bottom:4px}
+.evh .tab{height:38px}
+.evl{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.evl li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.evl .when{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;line-height:1.3}
+.evl .when span{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.evl a{font-weight:700;font-size:15px;line-height:1.4;text-decoration:none}
+.evl a:hover{text-decoration:underline}
+.evl small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.evl .ty{font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--sub);white-space:nowrap}
+.evl .rc{display:block;font-size:12.5px;color:var(--bad);font-weight:600;margin-top:2px}
+.evl .empty{grid-column:1/-1;display:block;padding:18px 0;color:var(--mute);border:0}
+@media(max-width:900px){.evl{grid-template-columns:minmax(0,1fr)}}
 .news{padding:26px 0}
 .ncols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:14px}
 .ncols h3{font-size:14px;font-weight:700;padding-bottom:8px;border-bottom:2px solid var(--ink)}
@@ -231,6 +246,7 @@ input:hover,select:hover{border-color:var(--mute)}
 <section><h2>우리 회사 체크포인트</h2><p class="cap" id="ckwho"></p><ul class="ck2" id="ck2"></ul>
 <h2>세무·노무 일정</h2><p class="cap">2027년 1분기 주요 신고 기한 · 주말·공휴일 기한은 다음 영업일로 반영</p><ul class="dl2" id="dl2"></ul></section>
 </div>
+<section class="evs"><div class="evh"><div><h2>교육·세미나·전시회</h2><p class="cap" id="evcap">소재지와 전국 대상 행사 · 접수 마감이 가까운 순</p></div><div class="tabs" id="evtabs"></div></div><ul class="evl" id="evl"></ul></section>
 <section class="news"><h2>금융·경제 소식</h2><p class="cap">최근 2주 중소기업 경영에 영향을 주는 금융·시장 소식 · 지원사업 소식은 지원사업 매칭 화면에 있습니다</p><div class="ncols" id="ncols"></div></section>
 <p class="foot">지표와 소식은 2026년 12월 11일 기준 한국은행 발표와 언론 보도를 정리한 것입니다. 실서비스에서는 한국은행 ECOS·기업마당 API와 뉴스 피드로 매일 자동 갱신하도록 설계합니다.</p>
 </div>
@@ -460,6 +476,7 @@ function renderBrief(){
  $('ckwho').textContent=`${p.ind} · ${p.reg} · 매출 ${p.rev}억 원 기준`;
  $('ck2').innerHTML=ck.map(t=>`<li>${t}</li>`).join('');
  $('dl2').innerHTML=TAX.filter(([d])=>dday(d)>=0).map(([d,t,n])=>{const k=dday(d);return`<li><div>${t}<span>${d.slice(5).replace('-','.')} · ${n}</span></div><b class="${k<=14?'u':''}">D-${k}</b></li>`}).join('');
+ renderEvents();
  $('ncols').innerHTML=Object.entries(NEWS).filter(([k])=>k!=='정책·지원사업').map(([k,l])=>`<div><h3>${k}</h3><ul class="nl">${l.map(([d,t,sm,u])=>`<li><time>${d.replaceAll('-','.')}</time><a href="${u}" target="_blank" rel="noopener">${t}</a><p>${sm}</p></li>`).join('')}</ul></div>`).join('');
 }
 function route(){
@@ -471,6 +488,31 @@ function route(){
 window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){cat=a.dataset.go;render()}
  const j=e.target.closest('[data-jump]');if(j){if(!document.getElementById('it-'+j.dataset.jump)){cat='전체';render()}const el=document.getElementById('it-'+j.dataset.jump);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}});
+
+let EVENTS=[],evType='전체';
+function renderEvents(){
+ const p=read();
+ const mine=EVENTS.filter(e=>e.area==='전국'||e.area===p.reg);
+ const types=['전체',...[...new Set(mine.map(e=>e.type))].slice(0,5)];
+ if(!types.includes(evType))evType='전체';
+ $('evtabs').innerHTML=EVENTS.length?types.map(t=>`<button type="button" class="tab" data-ev="${t}" aria-pressed="${t===evType}">${t}</button>`).join(''):'';
+ $('evcap').textContent=`${p.reg}·전국 대상 행사 · 접수 마감이 가까운 순`;
+ const key=e=>e.re&&dday(e.re)>=0?e.re:(e.es||'9999');
+ const rows=mine.filter(e=>evType==='전체'||e.type===evType).sort((a,b)=>key(a).localeCompare(key(b))).slice(0,10);
+ const md=v=>v?v.slice(5).replace('-','.'):'';
+ $('evl').innerHTML=!EVENTS.length?'<li class="empty">행사정보 API를 연결하면 이곳에 소재지에 맞는 교육·세미나·전시회가 표시됩니다.</li>':rows.length?rows.map(e=>{const k=e.re?dday(e.re):null;return`<li><div class="when">${md(e.es)||'미정'}<span>${e.ee&&e.ee!==e.es?'~'+md(e.ee):'행사일'}</span></div><div>${e.u?`<a href="${e.u}" target="_blank" rel="noopener">${e.t}</a>`:`<b>${e.t}</b>`}<small>${e.org||''}${e.area?' · '+e.area:''}${e.cat?' · '+e.cat:''}</small>${k!=null&&k>=0?`<span class="rc">접수 마감 D-${k} (${md(e.re)})</span>`:''}</div><span class="ty">${e.type}</span></li>`}).join(''):'<li class="empty">조건에 맞는 예정 행사가 없습니다.</li>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(b){evType=b.dataset.ev;renderEvents()}});
+async function loadEvents(){
+ try{
+  const r=await fetch('data/events.json',{cache:'no-store'});if(!r.ok)return;
+  const d=await r.json();if(!d||!Array.isArray(d.items))return;
+  const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dt=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null;
+  EVENTS=d.items.filter(e=>e&&e.id&&e.t).map(e=>({t:E(e.t),type:E(e.type||'행사'),area:typeof e.area==='string'?E(e.area):'전국',org:E(e.org),cat:E(e.cat),es:dt(e.es),ee:dt(e.ee),rs:dt(e.rs),re:dt(e.re),u:/^https?:\/\//.test(String(e.u))?E(e.u):null}));
+  renderEvents();
+ }catch(e){}
+}
 
 async function loadFeed(){
  try{
@@ -490,7 +532,7 @@ async function loadFeed(){
   render();route();
  }catch(e){}
 }
-fill(saved&&saved.ind?saved:DEF);render();route();loadFeed();
+fill(saved&&saved.ind?saved:DEF);render();route();loadFeed();loadEvents();
 }
 </script>
 </body>

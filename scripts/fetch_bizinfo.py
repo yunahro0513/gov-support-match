@@ -1,7 +1,8 @@
-"""기업마당 지원사업정보 API에서 공고를 받아 data/programs.json으로 저장한다.
+"""기업마당 API에서 지원사업 공고와 행사정보를 받아 data/ 아래 JSON으로 저장한다.
 
-환경변수 BIZINFO_API_KEY 에 기업마당 인증키(crtfcKey)가 있어야 한다.
-GitHub Actions에서는 저장소 Secrets에 같은 이름으로 등록한다.
+환경변수(GitHub Actions에서는 저장소 Secrets에 같은 이름으로 등록)
+- BIZINFO_API_KEY       지원사업정보 API 인증키 → data/programs.json
+- BIZINFO_EVENT_API_KEY 행사정보 API 인증키 → data/events.json (없으면 건너뜀)
 """
 import html
 import json
@@ -13,8 +14,11 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 API = "https://www.bizinfo.go.kr/uss/rss/bizinfoApi.do"
+EVENT_API = "https://www.bizinfo.go.kr/uss/rss/bizinfoEventApi.do"
 KST = timezone(timedelta(hours=9))
-OUT = os.path.join(os.path.dirname(__file__), "..", "data", "programs.json")
+DATA = os.path.join(os.path.dirname(__file__), "..", "data")
+OUT = os.path.join(DATA, "programs.json")
+EVENT_OUT = os.path.join(DATA, "events.json")
 
 REGIONS = {
     "서울": "서울", "경기": "경기", "인천": "인천", "부산": "부산", "대구": "대구", "광주": "광주",
@@ -29,9 +33,9 @@ CAT = {"금융": "자금", "인력": "인력", "수출": "수출", "기술": "R&
 TAGS = {"자금": ["loan"], "인력": ["hire"], "수출": ["export"], "R&D": ["rnd"], "설비": ["equip"], "컨설팅": ["consult"]}
 
 
-def fetch(key: str) -> list:
+def fetch(key: str, url: str = API) -> list:
     q = urllib.parse.urlencode({"crtfcKey": key, "dataType": "json", "searchCnt": "1000"})
-    req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": "support-match-collector/1.0"})
+    req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": "support-match-collector/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         body = r.read().decode("utf-8", "replace")
     try:
@@ -106,6 +110,46 @@ def normalize(it: dict, today: str):
     return out
 
 
+def area(s: str):
+    s = clean(s)
+    if not s or "전국" in s:
+        return "전국"
+    for k, v in REGIONS.items():
+        if k in s:
+            return v
+    return s[:10]
+
+
+def span(s: str):
+    d = re.findall(r"(20\d{2})-?(\d{2})-?(\d{2})", clean(s))
+    d = [f"{a}-{b}-{c}" for a, b, c in d]
+    return (d[0], d[-1]) if d else (None, None)
+
+
+def normalize_event(it: dict, today: str):
+    eid = clean(it.get("seq") or it.get("eventInfoId"))
+    title = clean(it.get("title") or it.get("nttNm"))
+    if not eid or not title:
+        return None
+    es, ee = span(it.get("eventPeriod") or it.get("BeginEndDe"))
+    rs, re_ = span(it.get("rceptPd"))
+    last = ee or re_
+    if last and last < today:
+        return None
+    url = clean(it.get("bizinfoUrl")) or clean(it.get("originUrl") or it.get("originUrlAdres"))
+    if url.startswith("/"):
+        url = "https://www.bizinfo.go.kr" + url
+    reg = clean(it.get("registDe"))
+    return {
+        "id": eid, "t": title, "type": clean(it.get("eventType") or it.get("eventInfoTyNm")) or "행사",
+        "area": area(it.get("areaNm")), "org": clean(it.get("originOrg") or it.get("originEngnNm")),
+        "cat": clean(it.get("lcategory") or it.get("pldirSportRealmLclasCodeNm")).replace("@", "·"),
+        "es": es, "ee": ee, "rs": rs, "re": re_,
+        "pd": f"{reg[:4]}-{reg[4:6]}-{reg[6:8]}" if re.fullmatch(r"20\d{6}", reg) else None,
+        "u": url if url.startswith("http") else None,
+    }
+
+
 def main():
     key = os.environ.get("BIZINFO_API_KEY")
     if not key:
@@ -119,10 +163,26 @@ def main():
         if n and n["id"] not in seen:
             seen.add(n["id"])
             items.append(n)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    os.makedirs(DATA, exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"updated": now.strftime("%Y-%m-%d %H:%M"), "count": len(items), "items": items}, f, ensure_ascii=False, indent=0)
     print(f"받은 공고 {len(raw)}건 중 {len(items)}건 저장")
+
+    ekey = os.environ.get("BIZINFO_EVENT_API_KEY")
+    if not ekey:
+        print("BIZINFO_EVENT_API_KEY 없음: 행사정보 수집 건너뜀")
+        return
+    eraw = fetch(ekey, EVENT_API)
+    events, seen = [], set()
+    for it in eraw:
+        n = normalize_event(it, today)
+        if n and n["id"] not in seen:
+            seen.add(n["id"])
+            events.append(n)
+    events.sort(key=lambda e: e["es"] or e["rs"] or "9999")
+    with open(EVENT_OUT, "w", encoding="utf-8") as f:
+        json.dump({"updated": now.strftime("%Y-%m-%d %H:%M"), "count": len(events), "items": events}, f, ensure_ascii=False, indent=0)
+    print(f"받은 행사 {len(eraw)}건 중 {len(events)}건 저장")
 
 
 if __name__ == "__main__":

@@ -5,7 +5,8 @@
 ## 구성
 
 - `index.html` 페이지 전체(매칭 + 중소기업 브리핑)
-- `data/programs.json` 기업마당 API에서 수집한 공고(자동 갱신)
+- `data/programs.json` 기업마당 지원사업정보 API에서 수집한 공고(자동 갱신)
+- `data/events.json` 기업마당 행사정보 API에서 수집한 교육·세미나·전시회(자동 갱신)
 - `scripts/fetch_bizinfo.py` 수집 스크립트
 - `.github/workflows/collect.yml` 하루 2회(한국시간 08:00, 18:00) 자동 수집
 
@@ -16,6 +17,7 @@
 
 1. Settings → Secrets and variables → Actions → New repository secret
    - Name: `BIZINFO_API_KEY`
-   - Secret: 기업마당에서 받은 인증키
+   - Secret: 지원사업정보 API 인증키
+   - 같은 방법으로 `BIZINFO_EVENT_API_KEY` 에 행사정보 API 인증키 등록
 2. Settings → Pages → Source: Deploy from a branch, Branch: `main` / `(root)`
 3. Actions 탭 → "공고 수집" → Run workflow 로 첫 수집 실행
