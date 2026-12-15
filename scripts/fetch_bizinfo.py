@@ -38,6 +38,7 @@ REGIONS = {
     "전라남도": "전남", "경상북도": "경북", "경상남도": "경남", "강원특별자치도": "강원",
     "제주특별자치도": "제주", "서울특별시": "서울", "경기도": "경기",
 }
+BTYPES = ["사회적기업", "마을기업", "장애인기업", "여성기업", "협동조합", "자활기업"]
 EQUIP = re.compile(r"스마트공장|자동화|로봇|설비|공정|스마트제조|제조혁신")
 CAT = {"금융": "자금", "인력": "인력", "수출": "수출", "기술": "R&D"}
 TAGS = {"자금": ["loan"], "인력": ["hire"], "수출": ["export"], "R&D": ["rnd"], "설비": ["equip"], "컨설팅": ["consult"]}
@@ -113,7 +114,10 @@ def normalize(it: dict, today: str):
         out["when"] = period or "공고문 참조"
     if reg:
         out["reg"] = [reg]
-    if target:
+    btypes = [b for b in BTYPES if b in target]
+    if btypes and "중소기업" not in target:
+        out["btype"] = btypes  # 사회적기업 등 특정 기업 유형 전용
+    elif target and target != "중소기업":
         out["extra"] = "지원대상: " + target
     if pd:
         out["pd"] = ymd(pd)
@@ -121,6 +125,21 @@ def normalize(it: dict, today: str):
     out["_text"] = " / ".join(x for x in [title, "지원대상: " + target if target else "", clean(it.get("bsnsSumryCn"))] if x)[:2500]
     out["_tags"] = tags
     return out
+
+
+INDS = ["제조 전반", "기계·금속", "전기·전자", "화학·소재", "식품", "화장품·생활용품", "섬유·의류", "뿌리산업",
+        "문화·콘텐츠", "관광·레저", "농림수산", "외식·숙박", "도소매·유통", "IT·소프트웨어", "바이오·의료",
+        "에너지·환경", "건설", "물류·운송", "사회적경제"]
+# 제목에 이 단어가 있으면 그 업종 전용 공고로 본다(제조 관련 단어가 같이 있으면 제외)
+IND_RULES = [
+    ("문화·콘텐츠", r"문화산업|콘텐츠|웹툰|게임|영화|출판|애니메이션|공연"),
+    ("관광·레저", r"관광|여행업|숙박업|레저|스포츠산업"),
+    ("농림수산", r"농업|농식품|농가|농촌|귀농|어업|수산|어촌|축산|임업|산림|스마트팜|청년농"),
+    ("외식·숙박", r"외식|음식점|요식"),
+    ("바이오·의료", r"바이오|의료기기|제약|헬스케어|의료"),
+    ("사회적경제", r"사회적기업|사회적경제|협동조합|마을기업"),
+]
+MFG_WORD = re.compile(r"제조|공장|뿌리|부품|소재|장비|설비|가공|금형|주조|용접")
 
 
 def rule_extract(n: dict) -> dict:
@@ -145,6 +164,11 @@ def rule_extract(n: dict) -> dict:
         r["lab"] = 2
     if "뿌리기업" in text or "뿌리기술" in text:
         r["root"] = 1
+    title = n["t"]
+    if not MFG_WORD.search(title):
+        hit = [name for name, pat in IND_RULES if re.search(pat, title)]
+        if hit:
+            r["inds"] = hit
     return r
 
 
@@ -154,6 +178,7 @@ PROMPT = """다음은 한국 정부지원사업 공고 목록입니다. 공고�
 각 원소 형식:
 {"id": 입력 id,
  "mfg_only": 제조업만 신청 가능하면 true, 업종 무관이면 false, 알 수 없으면 null,
+ "industries": 특정 업종만 신청 가능하면 그 업종 목록(아래 업종 목록에서만 고름), 업종 제한이 없으면 [],
  "years_min": 최소 업력(년) 정수 또는 null, "years_max": 업력 상한(년, 이 값 미만) 정수 또는 null,
  "revenue_min_eok": 최소 매출(억 원) 또는 null, "revenue_max_eok": 최대 매출(억 원) 또는 null,
  "regions": 신청 가능 시도 목록(서울,경기,인천,부산,대구,광주,대전,울산,세종,강원,충북,충남,전북,전남,경북,경남,제주 중에서), 전국이면 [],
@@ -162,6 +187,9 @@ PROMPT = """다음은 한국 정부지원사업 공고 목록입니다. 공고�
  "needs_root": 뿌리기업 대상이면 true, 아니면 false,
  "amount_text": 지원 규모를 30자 이내로(예: "기업당 최대 5천만 원"), 모르면 null,
  "amount_max_manwon": 기업당 최대 지원금(만 원 단위 정수) 또는 null}
+
+업종 목록: 제조 전반, 기계·금속, 전기·전자, 화학·소재, 식품, 화장품·생활용품, 섬유·의류, 뿌리산업, 문화·콘텐츠, 관광·레저, 농림수산, 외식·숙박, 도소매·유통, IT·소프트웨어, 바이오·의료, 에너지·환경, 건설, 물류·운송, 사회적경제
+(제조업 전체가 대상이면 "제조 전반", 제조업 중 일부 업종만 대상이면 해당 제조 업종을 고르세요)
 
 공고 목록:
 """
@@ -172,6 +200,7 @@ GEMINI_MODELS = [m.strip() for m in os.environ.get(
     "GEMINI_MODELS", "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite").split(",") if m.strip()]
 BATCH = int(os.environ.get("AI_BATCH", "10"))
 PAUSE = float(os.environ.get("AI_PAUSE_SEC", "13"))  # 무료 분당 호출 한도(약 5회) 대응
+CALL_TIMEOUT = int(os.environ.get("AI_CALL_TIMEOUT_SEC", "75"))
 
 
 class SkipModel(Exception):
@@ -179,7 +208,11 @@ class SkipModel(Exception):
 
 
 class Busy(Exception):
-    """서버 혼잡(503)·시간 초과처럼 잠시 뒤 다시 하거나 다른 모델로 넘기면 되는 오류."""
+    """서버 혼잡(503). 잠깐 기다렸다 한 번 더 시도하고, 그래도 안 되면 다른 모델로 넘긴다."""
+
+
+class Slow(Exception):
+    """응답 시간 초과. 같은 모델로 다시 기다리지 않고 바로 다른 모델로 넘긴다."""
 
 
 def call_gemini(prompt: str, model: str, key: str) -> str:
@@ -188,7 +221,7 @@ def call_gemini(prompt: str, model: str, key: str) -> str:
     req = urllib.request.Request(GEMINI_URL.format(model=model), data=json.dumps(body).encode(),
                                  headers={"x-goog-api-key": key, "content-type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=180) as r:
+        with urllib.request.urlopen(req, timeout=CALL_TIMEOUT) as r:
             res = json.loads(r.read())
     except urllib.error.HTTPError as e:
         msg = " ".join(e.read()[:200].decode("utf-8", "replace").split())
@@ -198,7 +231,7 @@ def call_gemini(prompt: str, model: str, key: str) -> str:
             raise Busy(f"{model}: HTTP {e.code}")
         raise RuntimeError(f"{model}: HTTP {e.code} {msg[:120]}")
     except (TimeoutError, urllib.error.URLError) as e:
-        raise Busy(f"{model}: {e}")
+        raise Slow(f"{model}: 응답 {CALL_TIMEOUT}초 초과")
     parts = ((res.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
     return "".join(p.get("text", "") for p in parts)
 
@@ -229,6 +262,9 @@ def to_fields(d: dict) -> dict:
     regs = [r for r in d.get("regions") or [] if r in SHORT] if isinstance(d.get("regions"), list) else []
     if regs:
         out["reg"] = regs
+    inds = [x for x in d.get("industries") or [] if x in INDS] if isinstance(d.get("industries"), list) else []
+    if inds:
+        out["inds"] = inds
     if d.get("needs_lab") is True:
         out["lab"] = 1
     if d.get("needs_export") is True:
@@ -240,6 +276,7 @@ def to_fields(d: dict) -> dict:
     if num(d.get("amount_max_manwon")):
         out["max"] = int(d["amount_max_manwon"])
     out["ai"] = 1
+    out["v"] = 2
     return out
 
 
@@ -265,11 +302,11 @@ def enrich(items: list):
     limit = int(os.environ.get("AI_MAX_PER_RUN") or "200")
     done, used = 0, {}
     if gkey or akey:
-        todo = [n for n in items if n["id"] not in cache]
+        todo = [n for n in items if n["id"] not in cache or cache[n["id"]].get("v") != 2]
         todo.sort(key=lambda n: ({"open": 0, "soon": 1, "always": 2}[n["st"]], -int((n.get("pd") or "0").replace("-", "") or 0)))
         todo = todo[:limit]
         models = list(GEMINI_MODELS) if gkey else []
-        start, budget = time.time(), float(os.environ.get("AI_TIME_BUDGET_SEC", "840"))
+        start, budget = time.time(), float(os.environ.get("AI_TIME_BUDGET_SEC", "480"))
         fails = 0
         for i in range(0, len(todo), BATCH):
             if time.time() - start > budget:
@@ -291,7 +328,10 @@ def enrich(items: list):
                     except Busy as e:
                         print(f"혼잡 {attempt + 1}회:", e, flush=True)
                         if attempt == 0:
-                            time.sleep(20)
+                            time.sleep(10)
+                    except Slow as e:
+                        print("응답 지연, 다음 모델로:", e, flush=True)
+                        break
                     except Exception as e:
                         print("AI 호출 실패:", e, flush=True)
                         break
@@ -329,6 +369,8 @@ def enrich(items: list):
         n.update(rule_extract(n))
         if n["id"] in cache:
             c = cache[n["id"]]
+            if c.get("v") == 2 and "inds" not in c:
+                n.pop("inds", None)  # AI가 업종 제한 없다고 본 공고는 제목 규칙보다 AI를 따른다
             n.update(c)
             n.pop("gen", None)
             if "reg" in c:

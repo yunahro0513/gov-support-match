@@ -119,6 +119,8 @@ input:hover,select:hover{border-color:var(--mute)}
 <div class="cks one"><label class="ck"><input type="checkbox" id="lab">기업부설연구소 또는 연구개발전담부서 보유</label><label class="ck"><input type="checkbox" id="crisis">최근 경영애로(매출 급감, 재해 피해)</label></div></div>
 <div class="f"><span class="lg">보유 인증·확인서</span>
 <div class="cks"><label class="ck"><input type="checkbox" id="venture">벤처기업</label><label class="ck"><input type="checkbox" id="inno">이노비즈</label><label class="ck"><input type="checkbox" id="mainb">메인비즈</label><label class="ck"><input type="checkbox" id="root">뿌리기업</label></div></div>
+<div class="f"><span class="lg">기업 유형 (해당 시)</span>
+<div class="cks"><label class="ck"><input type="checkbox" id="bt_social">사회적기업</label><label class="ck"><input type="checkbox" id="bt_village">마을기업</label><label class="ck"><input type="checkbox" id="bt_disabled">장애인기업</label><label class="ck"><input type="checkbox" id="bt_women">여성기업</label><label class="ck"><input type="checkbox" id="bt_coop">협동조합</label></div></div>
 <div class="f"><span class="lg">관심 분야</span><div class="cks" id="ints"></div></div>
 <div class="btns"><button type="button" class="btn pri" id="copy">검토 결과 복사</button><button type="button" class="btn" id="reset">예시로 초기화</button></div>
 <p class="msg" id="msg" role="status"></p>
@@ -357,6 +359,7 @@ const NEWS={
   ['2026-11-29','12월 중소기업 경기전망 79.8, 석 달째 하락','제조업은 83.0이며 경영애로 1위는 매출 부진(51.7%)입니다.','https://www.koreancenter.or.kr/news/articleView.html?idxno=1446511']]
 };
 const INTS=[['equip','설비·자동화'],['ai','AI 도입'],['loan','자금·대출'],['export','수출'],['rnd','R&D'],['hire','채용'],['consult','컨설팅']];
+const BT={'사회적기업':'bt_social','마을기업':'bt_village','장애인기업':'bt_disabled','여성기업':'bt_women','협동조합':'bt_coop','자활기업':'bt_social'};
 const CATS=['전체','설비','자금','수출','R&D','컨설팅','인력'];
 const CATL={'컨설팅':'경영·컨설팅'};
 const CAP=['서울','경기','인천'];
@@ -368,13 +371,24 @@ const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const dday=s=>Math.round((pd(s)-today)/864e5);
 let cat='전체';
 $('ints').innerHTML=INTS.map(([k,v])=>`<label class="ck"><input type="checkbox" value="${k}">${v}</label>`).join('');
-const read=()=>({ind:$('ind').value,reg:$('reg').value,yr:+$('yr').value||0,rev:+$('rev').value||0,emp:+$('emp').value||0,exp:$('exp').value,sf:$('sf').value,lab:$('lab').checked,crisis:$('crisis').checked,venture:$('venture').checked,inno:$('inno').checked,mainb:$('mainb').checked,root:$('root').checked,ints:[...$('ints').querySelectorAll('input:checked')].map(i=>i.value)});
-const fill=p=>{for(const k of['ind','reg','yr','rev','emp','exp','sf'])$(k).value=p[k];$('lab').checked=p.lab;$('crisis').checked=p.crisis;for(const k of['venture','inno','mainb','root'])$(k).checked=!!p[k];$('ints').querySelectorAll('input').forEach(i=>i.checked=p.ints.includes(i.value))};
+const read=()=>({ind:$('ind').value,reg:$('reg').value,yr:+$('yr').value||0,rev:+$('rev').value||0,emp:+$('emp').value||0,exp:$('exp').value,sf:$('sf').value,lab:$('lab').checked,crisis:$('crisis').checked,venture:$('venture').checked,...Object.fromEntries(Object.values(BT).map(k=>[k,$(k).checked])),inno:$('inno').checked,mainb:$('mainb').checked,root:$('root').checked,ints:[...$('ints').querySelectorAll('input:checked')].map(i=>i.value)});
+const fill=p=>{for(const k of['ind','reg','yr','rev','emp','exp','sf'])$(k).value=p[k];$('lab').checked=p.lab;$('crisis').checked=p.crisis;for(const k of['venture','inno','mainb','root',...new Set(Object.values(BT))])$(k).checked=!!p[k];$('ints').querySelectorAll('input').forEach(i=>i.checked=p.ints.includes(i.value))};
 function judge(x,p){
  const c=[];const add=(ok,t)=>c.push({ok,t});
  const yrs=today.getFullYear()-p.yr;
  const mfg=!p.ind.startsWith('비제조');
  if(x.mfg)add(mfg,mfg?'제조업 대상 · 충족':'제조업만 지원');
+ if(x.btype&&x.btype.length){const ok=x.btype.some(b=>p[BT[b]]);add(ok,ok?`${x.btype.join('·')} 대상 · 충족`:`${x.btype.join('·')} 전용`)}
+ if(x.inds&&x.inds.length){
+  const IC={'기계·금속 가공':'기계·금속','전기·전자·부품':'전기·전자','화학·소재':'화학·소재','식품 제조':'식품','화장품·생활용품 제조':'화장품·생활용품','섬유·의류 제조':'섬유·의류'};
+  const MF=['제조 전반','기계·금속','전기·전자','화학·소재','식품','화장품·생활용품','섬유·의류','뿌리산업'];
+  const me=IC[p.ind],isM=!p.ind.startsWith('비제조'),L=x.inds.join('·');
+  if((me&&x.inds.includes(me))||(isM&&x.inds.includes('제조 전반'))||(p.root&&x.inds.includes('뿌리산업')))add(true,`대상 업종(${L}) · 충족`);
+  else if(!isM&&!x.inds.some(i=>MF.includes(i)))add(null,`대상 업종: ${L} · 해당 여부 확인`);
+  else if(isM&&!me&&x.inds.some(i=>MF.includes(i)))add(null,`대상 업종: ${L} · 해당 여부 확인`);
+  else if(isM&&x.inds.includes('뿌리산업')&&!p.root)add(null,`대상 업종: ${L} · 뿌리기술 영위 여부 확인`);
+  else add(false,`대상 업종: ${L} 전용`);
+ }
  if(x.sz==='sme'||x.sz==='mid'){
   if(p.rev<=400)add(true,'중소기업 규모 · 충족');
   else if(p.rev<=1500)add(x.sz==='mid'?true:null,x.sz==='mid'?'중소·중견 대상 · 충족':'매출 400억 초과: 업종별 중소기업 기준 확인');
@@ -535,6 +549,8 @@ async function loadFeed(){
    for(const k of['mfg','ex','root','ai'])if(it[k]===1)x[k]=1;
    if(it.lab===1||it.lab===2)x.lab=it.lab;
    if(Array.isArray(it.regT))x.regT=it.regT.filter(r=>typeof r==='string');
+   if(Array.isArray(it.btype))x.btype=it.btype.filter(b=>typeof b==='string'&&BT[b]);
+   if(Array.isArray(it.inds))x.inds=it.inds.filter(r=>typeof r==='string').map(E);
    if(it.ai===1)delete x.gen;
    P.push(x);
   }
