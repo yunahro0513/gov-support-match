@@ -21,6 +21,7 @@ jobs:
       - name: 기업마당 공고 수집
         env:
           BIZINFO_API_KEY: ${{ secrets.BIZINFO_API_KEY }}
+          BIZINFO_EVENT_API_KEY: ${{ secrets.BIZINFO_EVENT_API_KEY }}
         run: python scripts/fetch_bizinfo.py
       - name: 변경분 커밋
         run: |
