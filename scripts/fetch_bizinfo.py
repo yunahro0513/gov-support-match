@@ -34,7 +34,7 @@ TAGS = {"자금": ["loan"], "인력": ["hire"], "수출": ["export"], "R&D": ["r
 
 
 def fetch(key: str, url: str = API) -> list:
-    q = urllib.parse.urlencode({"crtfcKey": key, "dataType": "json", "searchCnt": "1000"})
+    q = urllib.parse.urlencode({"crtfcKey": key, "dataType": "json", "searchCnt": "0"})
     req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": "support-match-collector/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         body = r.read().decode("utf-8", "replace")
