@@ -3,12 +3,19 @@
 환경변수(GitHub Actions에서는 저장소 Secrets에 같은 이름으로 등록)
 - BIZINFO_API_KEY       지원사업정보 API 인증키 → data/programs.json
 - BIZINFO_EVENT_API_KEY 행사정보 API 인증키 → data/events.json (없으면 건너뜀)
+- GEMINI_API_KEY        Google AI Studio 무료 키. 새 공고의 자격요건을 10건씩 묶어 추출해 data/extracted.json에 쌓는다
+- GEMINI_MODELS         (선택) 쓸 모델 순서, 기본 gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite
+                        앞 모델의 무료 한도가 차거나 모델이 없으면 다음 모델로 넘어간다
+- AI_MAX_PER_RUN        (선택) 한 번 실행에 AI로 처리할 최대 공고 수, 기본 200
+- ANTHROPIC_API_KEY     (선택, 유료) Gemini가 모두 막혔을 때 예비로 쓴다
 """
 import html
 import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -19,6 +26,9 @@ KST = timezone(timedelta(hours=9))
 DATA = os.path.join(os.path.dirname(__file__), "..", "data")
 OUT = os.path.join(DATA, "programs.json")
 EVENT_OUT = os.path.join(DATA, "events.json")
+CACHE = os.path.join(DATA, "extracted.json")
+AI_URL = "https://api.anthropic.com/v1/messages"
+SHORT = set(["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"])
 
 REGIONS = {
     "서울": "서울", "경기": "경기", "인천": "인천", "부산": "부산", "대구": "대구", "광주": "광주",
@@ -34,7 +44,7 @@ TAGS = {"자금": ["loan"], "인력": ["hire"], "수출": ["export"], "R&D": ["r
 
 
 def fetch(key: str, url: str = API) -> list:
-    q = urllib.parse.urlencode({"crtfcKey": key, "dataType": "json", "searchCnt": "0"})
+    q = urllib.parse.urlencode({"crtfcKey": key, "dataType": "json", "searchCnt": "1000"})
     req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": "support-match-collector/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         body = r.read().decode("utf-8", "replace")
@@ -107,7 +117,201 @@ def normalize(it: dict, today: str):
         out["extra"] = "지원대상: " + target
     if pd:
         out["pd"] = ymd(pd)
+    tags = [t.strip() for t in clean(it.get("hashtags")).split(",") if t.strip()]
+    out["_text"] = " / ".join(x for x in [title, "지원대상: " + target if target else "", clean(it.get("bsnsSumryCn"))] if x)[:2500]
+    out["_tags"] = tags
     return out
+
+
+def rule_extract(n: dict) -> dict:
+    """공고 제목·대상·요약·해시태그에서 정규식으로 뽑을 수 있는 요건."""
+    r, text = {}, n["_text"]
+    regs = sorted({REGIONS[t] for t in n["_tags"] if t in REGIONS})
+    if len(regs) == 1 and "reg" not in n:
+        r["regT"] = regs  # 해시태그 기반 지역은 참고용(확인 필요)으로만 쓴다
+    m = re.search(r"업력\s*(\d{1,2})\s*년\s*(이내|이하|미만)", text)
+    if m:
+        r["yMax"] = int(m.group(1)) + (0 if m.group(2) == "미만" else 1)
+    m = re.search(r"업력\s*(\d{1,2})\s*년\s*이상", text)
+    if m:
+        r["yMin"] = int(m.group(1))
+    m = re.search(r"매출(?:액)?\s*(\d{1,5})\s*억\s*원?\s*(이하|미만)", text)
+    if m:
+        r["rMax"] = int(m.group(1))
+    m = re.search(r"매출(?:액)?\s*(\d{1,5})\s*억\s*원?\s*이상", text)
+    if m:
+        r["rMin"] = int(m.group(1))
+    if "기업부설연구소" in text or "연구개발전담부서" in text:
+        r["lab"] = 2
+    if "뿌리기업" in text or "뿌리기술" in text:
+        r["root"] = 1
+    return r
+
+
+PROMPT = """다음은 한국 정부지원사업 공고 목록입니다. 공고마다 신청 자격요건만 뽑아 JSON 배열 하나로만 답하세요.
+공고에 없는 내용은 추측하지 말고 null로 두세요. 배열 순서와 개수는 입력과 같게, 각 원소에 입력의 id를 그대로 넣으세요.
+
+각 원소 형식:
+{"id": 입력 id,
+ "mfg_only": 제조업만 신청 가능하면 true, 업종 무관이면 false, 알 수 없으면 null,
+ "years_min": 최소 업력(년) 정수 또는 null, "years_max": 업력 상한(년, 이 값 미만) 정수 또는 null,
+ "revenue_min_eok": 최소 매출(억 원) 또는 null, "revenue_max_eok": 최대 매출(억 원) 또는 null,
+ "regions": 신청 가능 시도 목록(서울,경기,인천,부산,대구,광주,대전,울산,세종,강원,충북,충남,전북,전남,경북,경남,제주 중에서), 전국이면 [],
+ "needs_lab": 기업부설연구소·전담부서 필수면 true, 아니면 false, 모르면 null,
+ "needs_export": 수출 실적 필수면 true, 아니면 false, 모르면 null,
+ "needs_root": 뿌리기업 대상이면 true, 아니면 false,
+ "amount_text": 지원 규모를 30자 이내로(예: "기업당 최대 5천만 원"), 모르면 null,
+ "amount_max_manwon": 기업당 최대 지원금(만 원 단위 정수) 또는 null}
+
+공고 목록:
+"""
+
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+# 성능 좋은 순. 앞 모델의 무료 한도가 차면 다음 모델로 넘어간다.
+GEMINI_MODELS = [m.strip() for m in os.environ.get(
+    "GEMINI_MODELS", "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite").split(",") if m.strip()]
+BATCH = int(os.environ.get("AI_BATCH", "10"))
+PAUSE = float(os.environ.get("AI_PAUSE_SEC", "13"))  # 무료 분당 호출 한도(약 5회) 대응
+
+
+class SkipModel(Exception):
+    """한도 초과·모델 없음 등으로 이 모델은 이번 실행에서 더 못 쓴다."""
+
+
+def call_gemini(prompt: str, model: str, key: str) -> str:
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
+    req = urllib.request.Request(GEMINI_URL.format(model=model), data=json.dumps(body).encode(),
+                                 headers={"x-goog-api-key": key, "content-type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            res = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        msg = e.read()[:300].decode("utf-8", "replace")
+        if e.code in (404, 429) or (e.code == 400 and "model" in msg.lower()) or e.code == 403:
+            raise SkipModel(f"{model}: HTTP {e.code} {msg}")
+        raise RuntimeError(f"{model}: HTTP {e.code} {msg}")
+    parts = ((res.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+    return "".join(p.get("text", "") for p in parts)
+
+
+def call_anthropic(prompt: str, key: str) -> str:
+    body = {"model": os.environ.get("AI_MODEL") or "claude-haiku-5-5", "max_tokens": 4000,
+            "messages": [{"role": "user", "content": prompt}]}
+    req = urllib.request.Request(AI_URL, data=json.dumps(body).encode(), headers={
+        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        res = json.loads(r.read())
+    return "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+
+
+def to_fields(d: dict) -> dict:
+    out = {}
+    num = lambda v: v if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 else None
+    if d.get("mfg_only") is True:
+        out["mfg"] = 1
+    if num(d.get("years_min")):
+        out["yMin"] = int(d["years_min"])
+    if num(d.get("years_max")):
+        out["yMax"] = int(d["years_max"])
+    if num(d.get("revenue_min_eok")):
+        out["rMin"] = float(d["revenue_min_eok"])
+    if num(d.get("revenue_max_eok")):
+        out["rMax"] = float(d["revenue_max_eok"])
+    regs = [r for r in d.get("regions") or [] if r in SHORT] if isinstance(d.get("regions"), list) else []
+    if regs:
+        out["reg"] = regs
+    if d.get("needs_lab") is True:
+        out["lab"] = 1
+    if d.get("needs_export") is True:
+        out["ex"] = 1
+    if d.get("needs_root") is True:
+        out["root"] = 1
+    if isinstance(d.get("amount_text"), str) and d["amount_text"].strip():
+        out["amt"] = d["amount_text"].strip()[:40]
+    if num(d.get("amount_max_manwon")):
+        out["max"] = int(d["amount_max_manwon"])
+    out["ai"] = 1
+    return out
+
+
+def parse_batch(txt: str, ids: set) -> dict:
+    m = re.search(r"\[.*\]", txt, re.S)
+    if not m:
+        return {}
+    try:
+        arr = json.loads(m.group(0))
+    except json.JSONDecodeError:
+        return {}
+    return {d["id"]: to_fields(d) for d in arr if isinstance(d, dict) and d.get("id") in ids}
+
+
+def enrich(items: list):
+    """규칙 추출은 매번, AI 추출은 캐시에 없는 공고만 묶어서 실행해 결과를 합친다."""
+    try:
+        with open(CACHE, encoding="utf-8") as f:
+            cache = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        cache = {}
+    gkey, akey = os.environ.get("GEMINI_API_KEY"), os.environ.get("ANTHROPIC_API_KEY")
+    limit = int(os.environ.get("AI_MAX_PER_RUN") or "200")
+    done, used = 0, {}
+    if gkey or akey:
+        todo = [n for n in items if n["id"] not in cache]
+        todo.sort(key=lambda n: ({"open": 0, "soon": 1, "always": 2}[n["st"]], -int((n.get("pd") or "0").replace("-", "") or 0)))
+        todo = todo[:limit]
+        models = list(GEMINI_MODELS) if gkey else []
+        for i in range(0, len(todo), BATCH):
+            chunk = todo[i:i + BATCH]
+            prompt = PROMPT + "\n".join(json.dumps({"id": n["id"], "text": n["_text"][:1500]}, ensure_ascii=False) for n in chunk)
+            txt = None
+            while gkey and models and txt is None:
+                try:
+                    txt = call_gemini(prompt, models[0], gkey)
+                    used[models[0]] = used.get(models[0], 0) + 1
+                except SkipModel as e:
+                    print("모델 전환:", e)
+                    models.pop(0)
+                except Exception as e:
+                    print("AI 호출 실패, 이 묶음은 다음 실행에서 재시도:", e)
+                    break
+            if txt is None and akey:
+                try:
+                    txt = call_anthropic(prompt, akey)
+                    used["claude"] = used.get("claude", 0) + 1
+                except Exception as e:
+                    print("Claude 호출 실패:", e)
+            if txt is None:
+                if gkey and not models and not akey:
+                    print("오늘 무료 한도 소진: 남은 공고는 다음 실행에서 처리")
+                    break
+                continue
+            got = parse_batch(txt, {n["id"] for n in chunk})
+            cache.update(got)
+            done += len(got)
+            if i + BATCH < len(todo):
+                time.sleep(PAUSE)
+        live = {n["id"] for n in items}
+        with open(CACHE, "w", encoding="utf-8") as f:
+            json.dump({k: v for k, v in cache.items() if k in live}, f, ensure_ascii=False, indent=0)
+    ai_n = 0
+    for n in items:
+        n.update(rule_extract(n))
+        if n["id"] in cache:
+            c = cache[n["id"]]
+            n.update(c)
+            n.pop("gen", None)
+            if "reg" in c:
+                n.pop("regT", None)
+            if n.get("extra"):
+                n["note"] = (n.pop("extra") + " · " + n.get("note", "")).strip(" ·")
+            ai_n += 1
+        n.pop("_text", None)
+        n.pop("_tags", None)
+    if gkey or akey:
+        print(f"AI 추출: 이번 실행 {done}건 (호출 {used}), 누적 반영 {ai_n}건, 남은 공고 {len(items) - ai_n}건")
+    else:
+        print("AI 키 없음: 규칙 기반 추출만 적용")
 
 
 def area(s: str):
@@ -164,6 +368,7 @@ def main():
             seen.add(n["id"])
             items.append(n)
     os.makedirs(DATA, exist_ok=True)
+    enrich(items)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"updated": now.strftime("%Y-%m-%d %H:%M"), "count": len(items), "items": items}, f, ensure_ascii=False, indent=0)
     print(f"받은 공고 {len(raw)}건 중 {len(items)}건 저장")

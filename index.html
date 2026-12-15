@@ -160,6 +160,8 @@ input:hover,select:hover{border-color:var(--mute)}
 .it.flash{background:color-mix(in srgb,var(--hi) 22%,transparent);transition:background 1.2s}
 .src{font-size:12.5px;display:flex;flex-wrap:wrap;gap:2px 14px}
 .src a{color:var(--acc);text-decoration:none}.src a:hover{text-decoration:underline}
+.morebtn{display:block;width:100%;height:46px;margin:0;border:0;border-bottom:1px solid var(--line);background:var(--sub);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.morebtn:hover{background:color-mix(in srgb,var(--ink) 8%,var(--sub))}
 .empty{padding:40px 0;color:var(--mute);text-align:center;border-bottom:1px solid var(--line)}
 .foot{font-size:12.5px;color:var(--mute);margin:20px 0 0;max-width:80ch}
 @media(max-width:1100px){.gh,.it{grid-template-columns:84px minmax(0,1fr) 112px}.gh span:nth-child(3),.it .amt{display:none}.it .dt .amt2{display:block}}
@@ -384,6 +386,7 @@ function judge(x,p){
  if(x.rMax)add(p.rev<=x.rMax?true:null,`매출 ${x.rMax}억 이하 대상 · 현재 ${p.rev}억${p.rev>x.rMax?' (3년 평균으로 재확인)':''}`);
  if(x.rMin)add(p.rev>=x.rMin,`매출 ${x.rMin}억 이상 달성 이력 필요 · 현재 ${p.rev}억`);
  if(x.reg){const ok=x.reg.includes(p.reg);add(ok&&x.sub?null:ok,ok?(x.sub?`${x.sub} 소재 기업 대상 · 시군구 확인`:'지역 요건 충족'):`${x.reg.join('·')}${x.sub?' '+x.sub:''} 소재 기업만`)}
+ if(x.regT&&!x.reg){const ok=x.regT.includes(p.reg);add(ok?true:null,ok?'지역 요건 충족(공고 태그 기준)':`공고 태그상 ${x.regT.join('·')} 지역 대상 · 확인 필요`)}
  if(x.ex)add(p.exp!=='0',p.exp!=='0'?'수출 실적 · 충족':'수출 기업 대상');
  if(x.lab===1)add(p.lab,p.lab?'연구소·전담부서 보유 · 충족':'기업부설연구소·전담부서 필요');
  if(x.lab===2)add(p.lab?true:null,p.lab?'연구소·전담부서 보유 · 유리':'대부분 사업이 연구소·전담부서 요건');
@@ -413,7 +416,7 @@ function selfPay(x,p){if(!x.gov)return'';const a=x.gov.a;let rs=x.gov.r;const ca
 const VL={fit:'신청 가능',check:'조건 확인',no:'해당 없음'};
 const GL={open:'접수 중',soon:'공고 예정',always:'상시 접수',closed:'마감'};
 function ddTxt(x){if(x.st==='open'&&x.end){const d=dday(x.end);return d<0?'마감':d===0?'오늘 마감':`D-${d}`}return''}
-let last=[];
+let last=[];const LIM=15;const more={};
 function render(){
  const p=read();try{localStorage.setItem('mfgMatch',JSON.stringify(p))}catch(e){}
  const showNo=$('showNo').checked;
@@ -433,7 +436,7 @@ function render(){
  const rank={fit:0,check:1,no:2};
  $('list').innerHTML=['open','soon','always','closed'].map(g=>{
   const rs=rows.filter(r=>r.x.st===g).sort((a,b)=>rank[a.v]-rank[b.v]||b.s-a.s);if(!rs.length)return'';
-  return`<div class="gh"><span><b>${GL[g]}</b> ${rs.length}</span><span>사업명 · 판정 근거</span><span>지원 규모</span><span>마감</span></div>${rs.map(row).join('')}`}).join('');
+  return`<div class="gh"><span><b>${GL[g]}</b> ${rs.length}</span><span>사업명 · 판정 근거</span><span>지원 규모</span><span>마감</span></div>${rs.slice(0,more[g]?rs.length:LIM).map(row).join('')}${rs.length>LIM?`<button type="button" class="morebtn" data-more="${g}">${more[g]?'접기':`${rs.length-LIM}건 더 보기`}</button>`:''}`}).join('');
 }
 function row({x,c,v}){
  const d=ddTxt(x);const u=x.st==='open'&&x.end&&dday(x.end)<=14;
@@ -441,7 +444,7 @@ function row({x,c,v}){
  const srcs=x.src.map(s=>typeof s==='string'?S[s]:s);
  const dl=x.st==='open'&&x.end?`<b class="${u?'u':''}">${d}</b><span>${x.end.replaceAll('-','.')}</span>`:x.st==='closed'?`<b>마감</b><span>${x.end.replaceAll('-','.')}</span>`:`<span>${x.when||''}</span>`;
  return`<article class="it ${v}" id="it-${x.id}"><span class="vd ${v}">${VL[v]}</span><div><h4 class="tt">${x.t}</h4><div class="org">${x.org}</div></div><div class="amt">${x.amt}</div><div class="dl">${dl}</div>
- <div class="dt"><div class="amt2">${x.amt}</div>${x.gov?`<p class="sp"><b>자부담 계산</b> ${selfPay(x,read())}</p>`:''}${x.excl?`<p class="ex">동시 신청 불가: 2027 스마트공장 4개 유형(정부일반형·제조AI특화·자율형·상생형 AX) 중 사업자등록번호당 1개만 신청</p>`:''}<ul class="conds">${c.map(k=>`<li><i class="${ic[k.ok][0]}">${ic[k.ok][1]}</i><span>${k.t}</span></li>`).join('')}</ul>${x.note?`<p class="note">${x.note}</p>`:''}<div class="src">${srcs.map(s=>`<a href="${s.u}" target="_blank" rel="noopener">${s.n} ↗</a>`).join('')}</div></div></article>`;
+ <div class="dt"><div class="amt2">${x.amt}</div>${x.gov?`<p class="sp"><b>자부담 계산</b> ${selfPay(x,read())}</p>`:''}${x.excl?`<p class="ex">동시 신청 불가: 2027 스마트공장 4개 유형(정부일반형·제조AI특화·자율형·상생형 AX) 중 사업자등록번호당 1개만 신청</p>`:''}<ul class="conds">${c.map(k=>`<li><i class="${ic[k.ok][0]}">${ic[k.ok][1]}</i><span>${k.t}</span></li>`).join('')}</ul>${x.note?`<p class="note">${x.note}</p>`:''}${x.ai?`<p class="note">요건은 AI가 공고 요약에서 추출했습니다 · 신청 전 원문 확인</p>`:''}<div class="src">${srcs.map(s=>`<a href="${s.u}" target="_blank" rel="noopener">${s.n} ↗</a>`).join('')}</div></div></article>`;
 }
 function report(){
  const p=read();const L=[`[정부지원사업 적격성 검토] ${today.getFullYear()}.${today.getMonth()+1}.${today.getDate()} 기준`,`기업: ${p.ind} · ${p.reg} · 설립 ${p.yr} · 매출 ${p.rev}억 · ${p.emp}명`,''];
@@ -452,7 +455,7 @@ function report(){
 $('pf').addEventListener('input',render);
 $('pf').addEventListener('submit',e=>e.preventDefault());
 $('showNo').addEventListener('change',render);
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cat=b.dataset.c;render()}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cat=b.dataset.c;for(const k in more)more[k]=false;render()}});
 $('reset').addEventListener('click',()=>{fill(DEF);cat='전체';render();$('msg').textContent='예시 기업으로 초기화했습니다.'});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(report());$('msg').textContent='검토 결과를 클립보드에 복사했습니다.'}catch(e){$('msg').textContent='복사가 차단되었습니다. 브라우저 권한을 확인하세요.'}});
 let saved=null;try{saved=JSON.parse(localStorage.getItem('mfgMatch'))}catch(e){}
@@ -486,7 +489,8 @@ function route(){
  if(b)renderBrief();
 }
 window.addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){cat=a.dataset.go;render()}
+document.addEventListener('click',e=>{const mb=e.target.closest('[data-more]');if(mb){const g=mb.dataset.more;more[g]=!more[g];render();if(!more[g])document.querySelector(`[data-more="${g}"]`)?.scrollIntoView({block:'center'});return}
+ const a=e.target.closest('[data-go]');if(a){cat=a.dataset.go;render()}
  const j=e.target.closest('[data-jump]');if(j){if(!document.getElementById('it-'+j.dataset.jump)){cat='전체';render()}const el=document.getElementById('it-'+j.dataset.jump);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}});
 
 let EVENTS=[],evType='전체';
@@ -526,6 +530,12 @@ async function loadFeed(){
    const dt=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:undefined;
    const x={id:E(it.id),t:E(it.t),org:E(it.org),amt:E(it.amt||'공고문 참조'),max:0,cat:okCat.has(it.cat)?it.cat:'컨설팅',st:['open','soon','always'].includes(it.st)?it.st:'always',end:dt(it.end),pd:dt(it.pd),when:it.when?E(it.when):undefined,note:it.note?E(it.note):undefined,extra:it.extra?E(it.extra):undefined,gen:1,reg:Array.isArray(it.reg)?it.reg.filter(r=>typeof r==='string'):undefined,tags:Array.isArray(it.tags)?it.tags.filter(t=>typeof t==='string'):[],src:(Array.isArray(it.src)?it.src:[]).filter(s=>s&&/^https:\/\//.test(String(s.u))).map(s=>({n:E(s.n||'공고'),u:E(s.u)}))};
    if(x.st==='open'&&!x.end)x.st='always';
+   const N=v=>typeof v==='number'&&isFinite(v)&&v>=0?v:undefined;
+   for(const k of['yMin','yMax','rMin','rMax','max'])if(N(it[k])!==undefined)x[k]=N(it[k]);
+   for(const k of['mfg','ex','root','ai'])if(it[k]===1)x[k]=1;
+   if(it.lab===1||it.lab===2)x.lab=it.lab;
+   if(Array.isArray(it.regT))x.regT=it.regT.filter(r=>typeof r==='string');
+   if(it.ai===1)delete x.gen;
    P.push(x);
   }
   if(d.updated)$('asof').textContent='공고 데이터 갱신 '+String(d.updated).replace(/-/g,'.');
