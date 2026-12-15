@@ -44,7 +44,7 @@ TAGS = {"자금": ["loan"], "인력": ["hire"], "수출": ["export"], "R&D": ["r
 
 
 def fetch(key: str, url: str = API) -> list:
-    q = urllib.parse.urlencode({"crtfcKey": key, "dataType": "json", "searchCnt": "1000"})
+    q = urllib.parse.urlencode({"crtfcKey": key, "dataType": "json", "searchCnt": "0"})
     req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": "support-match-collector/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         body = r.read().decode("utf-8", "replace")
@@ -178,19 +178,27 @@ class SkipModel(Exception):
     """한도 초과·모델 없음 등으로 이 모델은 이번 실행에서 더 못 쓴다."""
 
 
+class Busy(Exception):
+    """서버 혼잡(503)·시간 초과처럼 잠시 뒤 다시 하거나 다른 모델로 넘기면 되는 오류."""
+
+
 def call_gemini(prompt: str, model: str, key: str) -> str:
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
     req = urllib.request.Request(GEMINI_URL.format(model=model), data=json.dumps(body).encode(),
                                  headers={"x-goog-api-key": key, "content-type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        with urllib.request.urlopen(req, timeout=180) as r:
             res = json.loads(r.read())
     except urllib.error.HTTPError as e:
-        msg = e.read()[:300].decode("utf-8", "replace")
-        if e.code in (404, 429) or (e.code == 400 and "model" in msg.lower()) or e.code == 403:
-            raise SkipModel(f"{model}: HTTP {e.code} {msg}")
-        raise RuntimeError(f"{model}: HTTP {e.code} {msg}")
+        msg = " ".join(e.read()[:200].decode("utf-8", "replace").split())
+        if e.code in (404, 429, 403) or (e.code == 400 and "model" in msg.lower()):
+            raise SkipModel(f"{model}: HTTP {e.code} {msg[:120]}")
+        if e.code in (500, 502, 503, 504):
+            raise Busy(f"{model}: HTTP {e.code}")
+        raise RuntimeError(f"{model}: HTTP {e.code} {msg[:120]}")
+    except (TimeoutError, urllib.error.URLError) as e:
+        raise Busy(f"{model}: {e}")
     parts = ((res.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
     return "".join(p.get("text", "") for p in parts)
 
@@ -261,31 +269,53 @@ def enrich(items: list):
         todo.sort(key=lambda n: ({"open": 0, "soon": 1, "always": 2}[n["st"]], -int((n.get("pd") or "0").replace("-", "") or 0)))
         todo = todo[:limit]
         models = list(GEMINI_MODELS) if gkey else []
+        start, budget = time.time(), float(os.environ.get("AI_TIME_BUDGET_SEC", "840"))
+        fails = 0
         for i in range(0, len(todo), BATCH):
+            if time.time() - start > budget:
+                print("AI 처리 시간 한도 도달: 남은 공고는 다음 실행에서 처리", flush=True)
+                break
             chunk = todo[i:i + BATCH]
             prompt = PROMPT + "\n".join(json.dumps({"id": n["id"], "text": n["_text"][:1500]}, ensure_ascii=False) for n in chunk)
             txt = None
-            while gkey and models and txt is None:
-                try:
-                    txt = call_gemini(prompt, models[0], gkey)
-                    used[models[0]] = used.get(models[0], 0) + 1
-                except SkipModel as e:
-                    print("모델 전환:", e)
-                    models.pop(0)
-                except Exception as e:
-                    print("AI 호출 실패, 이 묶음은 다음 실행에서 재시도:", e)
+            for model in list(models):
+                for attempt in range(2):  # 혼잡하면 한 번 더 기다렸다 시도, 그래도 안 되면 다음 모델
+                    try:
+                        txt = call_gemini(prompt, model, gkey)
+                        used[model] = used.get(model, 0) + 1
+                        break
+                    except SkipModel as e:
+                        print("모델 제외(한도·없음):", e, flush=True)
+                        models.remove(model)
+                        break
+                    except Busy as e:
+                        print(f"혼잡 {attempt + 1}회:", e, flush=True)
+                        if attempt == 0:
+                            time.sleep(20)
+                    except Exception as e:
+                        print("AI 호출 실패:", e, flush=True)
+                        break
+                if txt is not None:
                     break
+                if model in models and models[-1] != model:
+                    models.remove(model)  # 계속 혼잡한 모델은 다음 묶음부터 뒤로 미룬다
+                    models.append(model)
             if txt is None and akey:
                 try:
                     txt = call_anthropic(prompt, akey)
                     used["claude"] = used.get("claude", 0) + 1
                 except Exception as e:
-                    print("Claude 호출 실패:", e)
+                    print("Claude 호출 실패:", e, flush=True)
             if txt is None:
                 if gkey and not models and not akey:
-                    print("오늘 무료 한도 소진: 남은 공고는 다음 실행에서 처리")
+                    print("오늘 무료 한도 소진: 남은 공고는 다음 실행에서 처리", flush=True)
+                    break
+                fails += 1
+                if fails >= 3:
+                    print("연속 3묶음 실패(서버 혼잡): 남은 공고는 다음 실행에서 처리", flush=True)
                     break
                 continue
+            fails = 0
             got = parse_batch(txt, {n["id"] for n in chunk})
             cache.update(got)
             done += len(got)
@@ -355,6 +385,7 @@ def normalize_event(it: dict, today: str):
 
 
 def main():
+    sys.stdout.reconfigure(line_buffering=True)  # Actions 로그에 실시간으로 찍히게
     key = os.environ.get("BIZINFO_API_KEY")
     if not key:
         sys.exit("BIZINFO_API_KEY 환경변수가 없습니다.")
