@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-15 19:17",
-"count": 50,
+"updated": "2026-12-16 11:03",
+"count": 43,
 "items": [
 {
 "id": "EVEN_000000000069976",
@@ -43,76 +43,6 @@
 "re": "2026-12-20",
 "pd": "2026-12-15",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069981"
-},
-{
-"id": "EVEN_000000000069961",
-"t": "[전국] 제45회 ESG ON 세미나 개최",
-"type": "세미나/포럼",
-"area": "전국",
-"org": "한국환경산업기술원",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": "2026-12-15",
-"re": "2026-12-15",
-"pd": "2026-12-08",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069961"
-},
-{
-"id": "EVEN_000000000069954",
-"t": "[서울] 이화여자대학교 Tech-Biz EWHA 2026 개최 안내",
-"type": "기타",
-"area": "서울",
-"org": "이화여자대학교산학협력단",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": "2026-12-15",
-"re": "2026-12-15",
-"pd": "2026-12-07",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069954"
-},
-{
-"id": "EVEN_000000000069936",
-"t": "[전국] 제9차 해외인증 준비과정 북미 인증제도 교육 안내",
-"type": "교육",
-"area": "서울",
-"org": "한국물기술인증원",
-"cat": "인력",
-"es": null,
-"ee": null,
-"rs": "2026-12-15",
-"re": "2026-12-15",
-"pd": "2026-12-02",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069936"
-},
-{
-"id": "EVEN_000000000069700",
-"t": "[경남] 양산시 2026년 1차 귀속 연말정산 실무 교육 (상공회의소)",
-"type": "교육",
-"area": "경남",
-"org": "양산상공회의소",
-"cat": "인력",
-"es": null,
-"ee": null,
-"rs": "2026-12-15",
-"re": "2026-12-15",
-"pd": "2026-10-28",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069700"
-},
-{
-"id": "EVEN_000000000069698",
-"t": "[경남] 양산시 2026년 2차 귀속 연말정산 실무 교육 (웅상경제인협회)",
-"type": "교육",
-"area": "경남",
-"org": "양산상공회의소",
-"cat": "인력",
-"es": null,
-"ee": null,
-"rs": "2026-12-15",
-"re": "2026-12-15",
-"pd": "2026-10-28",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069698"
 },
 {
 "id": "EVEN_000000000069985",
@@ -381,20 +311,6 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069964"
 },
 {
-"id": "EVEN_000000000069963",
-"t": "[울산] 생성형 AI 활용 제품 홍보 콘텐츠 제작 강의",
-"type": "교육",
-"area": "울산",
-"org": "무역투자24",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-12-08",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069963"
-},
-{
 "id": "EVEN_000000000069962",
 "t": "[전국] GROW INTO FASHION 세미나 개최 안내",
 "type": "세미나/포럼",
@@ -407,20 +323,6 @@
 "re": null,
 "pd": "2026-12-08",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069962"
-},
-{
-"id": "EVEN_000000000069958",
-"t": "[전국] 포장재 및 포장 폐기물 규정 (EU PPWR) 최신 동향 및 기업 대응전략 세미나 개최 안내",
-"type": "세미나/포럼",
-"area": "경기",
-"org": "대한화장품협회",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-12-08",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069958"
 },
 {
 "id": "EVEN_000000000069957",
