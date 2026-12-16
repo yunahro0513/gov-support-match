@@ -44,11 +44,30 @@ CAT = {"금융": "자금", "인력": "인력", "수출": "수출", "기술": "R&
 TAGS = {"자금": ["loan"], "인력": ["hire"], "수출": ["export"], "R&D": ["rnd"], "설비": ["equip"], "컨설팅": ["consult"]}
 
 
+class SourceDown(Exception):
+    """기업마당 서버가 여러 번 시도해도 응답하지 않음."""
+
+
 def fetch(key: str, url: str = API) -> list:
     q = urllib.parse.urlencode({"crtfcKey": key, "dataType": "json", "searchCnt": "0"})
     req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": "support-match-collector/1.0"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        body = r.read().decode("utf-8", "replace")
+    body, last = None, None
+    for attempt, wait in enumerate([0, 30, 90]):  # 일시 장애 대비: 총 3번, 간격을 늘려 가며 시도
+        if wait:
+            print(f"기업마당 응답 없음, {wait}초 뒤 재시도({attempt + 1}/3): {last}", flush=True)
+            time.sleep(wait)
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                body = r.read().decode("utf-8", "replace")
+            break
+        except urllib.error.HTTPError as e:  # URLError보다 먼저 잡아야 한다
+            if e.code < 500:
+                raise
+            last = e
+        except (TimeoutError, urllib.error.URLError, ConnectionError) as e:
+            last = e
+    if body is None:
+        raise SourceDown(f"{url} 응답 없음: {last}")
     try:
         data = json.loads(body)
     except json.JSONDecodeError:
@@ -426,6 +445,28 @@ def normalize_event(it: dict, today: str):
     }
 
 
+def run_events(now, today):
+    ekey = os.environ.get("BIZINFO_EVENT_API_KEY")
+    if not ekey:
+        print("BIZINFO_EVENT_API_KEY 없음: 행사정보 수집 건너뜀")
+        return
+    try:
+        eraw = fetch(ekey, EVENT_API)
+    except SourceDown as e:
+        print(f"::warning::기업마당 행사정보 API 접속 실패, 기존 데이터를 유지합니다. {e}", flush=True)
+        return
+    events, seen = [], set()
+    for it in eraw:
+        n = normalize_event(it, today)
+        if n and n["id"] not in seen:
+            seen.add(n["id"])
+            events.append(n)
+    events.sort(key=lambda e: e["es"] or e["rs"] or "9999")
+    with open(EVENT_OUT, "w", encoding="utf-8") as f:
+        json.dump({"updated": now.strftime("%Y-%m-%d %H:%M"), "count": len(events), "items": events}, f, ensure_ascii=False, indent=0)
+    print(f"받은 행사 {len(eraw)}건 중 {len(events)}건 저장")
+
+
 def main():
     sys.stdout.reconfigure(line_buffering=True)  # Actions 로그에 실시간으로 찍히게
     key = os.environ.get("BIZINFO_API_KEY")
@@ -433,7 +474,14 @@ def main():
         sys.exit("BIZINFO_API_KEY 환경변수가 없습니다.")
     now = datetime.now(KST)
     today = now.strftime("%Y-%m-%d")
-    raw = fetch(key)
+    try:
+        raw = fetch(key)
+    except SourceDown as e:
+        print(f"::warning::기업마당 지원사업 API 접속 실패, 기존 데이터를 유지합니다. {e}", flush=True)
+        raw = None
+    if raw is None:
+        run_events(now, today)
+        return
     items, seen = [], set()
     for it in raw:
         n = normalize(it, today)
@@ -446,21 +494,7 @@ def main():
         json.dump({"updated": now.strftime("%Y-%m-%d %H:%M"), "count": len(items), "items": items}, f, ensure_ascii=False, indent=0)
     print(f"받은 공고 {len(raw)}건 중 {len(items)}건 저장")
 
-    ekey = os.environ.get("BIZINFO_EVENT_API_KEY")
-    if not ekey:
-        print("BIZINFO_EVENT_API_KEY 없음: 행사정보 수집 건너뜀")
-        return
-    eraw = fetch(ekey, EVENT_API)
-    events, seen = [], set()
-    for it in eraw:
-        n = normalize_event(it, today)
-        if n and n["id"] not in seen:
-            seen.add(n["id"])
-            events.append(n)
-    events.sort(key=lambda e: e["es"] or e["rs"] or "9999")
-    with open(EVENT_OUT, "w", encoding="utf-8") as f:
-        json.dump({"updated": now.strftime("%Y-%m-%d %H:%M"), "count": len(events), "items": events}, f, ensure_ascii=False, indent=0)
-    print(f"받은 행사 {len(eraw)}건 중 {len(events)}건 저장")
+    run_events(now, today)
 
 
 if __name__ == "__main__":
