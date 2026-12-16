@@ -1,21 +1,7 @@
 {
-"updated": "2026-12-16 19:16",
-"count": 46,
+"updated": "2026-12-17 04:35",
+"count": 38,
 "items": [
-{
-"id": "EVEN_000000000069976",
-"t": "[전국] 2027년 K-수출스타500 사업설명회",
-"type": "사업설명회",
-"area": "서울",
-"org": "무역투자24",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": "2026-12-02",
-"re": "2026-12-16",
-"pd": "2026-12-11",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069976"
-},
 {
 "id": "EVEN_000000000069959",
 "t": "[전국] 베트남ㆍ인도ㆍ이집트 투자 진출 전략 설명회 및 1:1 상담회",
@@ -43,62 +29,6 @@
 "re": "2026-12-20",
 "pd": "2026-12-15",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069981"
-},
-{
-"id": "EVEN_000000000069985",
-"t": "[충북] 청주시 4대보험 핵심실무 및 노무이슈 교육 참가자 모집",
-"type": "교육",
-"area": "충북",
-"org": "청주상공회의소",
-"cat": "인력",
-"es": null,
-"ee": null,
-"rs": "2026-12-16",
-"re": "2026-12-16",
-"pd": "2026-12-15",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069985"
-},
-{
-"id": "EVEN_000000000069970",
-"t": "[경기] 고양시 2026년 4차 창업역량강화교육 참가자 모집 안내",
-"type": "교육",
-"area": "경기",
-"org": "고양산업진흥원",
-"cat": "창업",
-"es": null,
-"ee": null,
-"rs": "2026-12-16",
-"re": "2026-12-16",
-"pd": "2026-12-10",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069970"
-},
-{
-"id": "EVEN_000000000069960",
-"t": "[전국] 2026년 GIPA 스마트테크 사업 성과공유회 개최",
-"type": "기타",
-"area": "경기",
-"org": "고양산업진흥원",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": "2026-12-16",
-"re": "2026-12-16",
-"pd": "2026-12-08",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069960"
-},
-{
-"id": "EVEN_000000000069949",
-"t": "[제주] 제1회 제주 수출 동행 포럼 참가 안내",
-"type": "세미나/포럼",
-"area": "제주",
-"org": "광주전남지방중소벤처기업청",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": "2026-12-16",
-"re": "2026-12-16",
-"pd": "2026-12-03",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069949"
 },
 {
 "id": "EVEN_000000000069979",
@@ -283,20 +213,6 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069975"
 },
 {
-"id": "EVEN_000000000069974",
-"t": "[경기] 용인시 2027년 중소 제조기업 대상 스마트 제조혁신 지원사업 설명회 개최",
-"type": "사업설명회",
-"area": "경기",
-"org": "용인시산업진흥원",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-12-11",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069974"
-},
-{
 "id": "EVEN_000000000069972",
 "t": "[전국] 2026년 극지 데이터 융합 스케일업 최종 데모데이 참관객 모집",
 "type": "기타",
@@ -323,20 +239,6 @@
 "re": null,
 "pd": "2026-12-10",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069971"
-},
-{
-"id": "EVEN_000000000069969",
-"t": "[전국] 2026년 KOREA-SWEDEN Bio Connect 개최 안내",
-"type": "세미나/포럼",
-"area": "충북",
-"org": "충북창조경제혁신센터",
-"cat": "기술",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-12-10",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069969"
 },
 {
 "id": "EVEN_000000000069964",
@@ -421,20 +323,6 @@
 "re": null,
 "pd": "2026-12-02",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069935"
-},
-{
-"id": "EVEN_000000000069929",
-"t": "[전국] 2026년 제3회 판다포럼(AI 시대, 우리 회사는 이떻게 더 똑똑하게 일할 것인가)",
-"type": "세미나/포럼",
-"area": "경기",
-"org": "판다포럼폼",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-12-01",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069929"
 },
 {
 "id": "EVEN_000000000069916",
