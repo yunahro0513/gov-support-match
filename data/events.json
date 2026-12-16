@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-16 11:03",
-"count": 43,
+"updated": "2026-12-16 18:00",
+"count": 46,
 "items": [
 {
 "id": "EVEN_000000000069976",
@@ -115,6 +115,20 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069979"
 },
 {
+"id": "EVEN_000000000069987",
+"t": "[경기] 구리시 2026년 3차 중소기업 온라인 플랫폼 지원사업 마케팅 교육 안내",
+"type": "교육",
+"area": "경기",
+"org": "경기테크노파크",
+"cat": "경영",
+"es": null,
+"ee": null,
+"rs": "2026-12-21",
+"re": "2026-12-21",
+"pd": "2026-12-16",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069987"
+},
+{
 "id": "EVEN_000000000069984",
 "t": "[전국] 2026년 내수기업 수출기업화 성과공유회",
 "type": "사업설명회",
@@ -143,6 +157,20 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069978"
 },
 {
+"id": "EVEN_000000000069986",
+"t": "[경남] 김해시 제211차 김해경제포럼(1월) 개최 안내",
+"type": "세미나/포럼",
+"area": "경남",
+"org": "김해상공회의소",
+"cat": "경영",
+"es": null,
+"ee": null,
+"rs": "2027-01-01",
+"re": "2027-01-01",
+"pd": "2026-12-16",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069986"
+},
+{
 "id": "EVEN_000000000069955",
 "t": "[대전] 2026년 우송대학교 AI 활용 LOCAL 창업교육 참가자 모집 안내",
 "type": "교육",
@@ -169,6 +197,20 @@
 "re": "2027-06-18",
 "pd": "2026-12-01",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069930"
+},
+{
+"id": "EVEN_000000000069988",
+"t": "[전국] 2026년 2차 글로벌 탄소무역규제 대응 설명회 개최 안내",
+"type": "기타",
+"area": "서울",
+"org": "국제환경규제 사전대응 지원시스템",
+"cat": "수출",
+"es": null,
+"ee": null,
+"rs": null,
+"re": null,
+"pd": "2026-12-16",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069988"
 },
 {
 "id": "EVEN_000000000069983",
