@@ -1,21 +1,7 @@
 {
-"updated": "2026-12-18 11:38",
-"count": 38,
+"updated": "2026-12-19 00:55",
+"count": 34,
 "items": [
-{
-"id": "EVEN_000000000069959",
-"t": "[전국] 베트남ㆍ인도ㆍ이집트 투자 진출 전략 설명회 및 1:1 상담회",
-"type": "수출상담회",
-"area": "서울",
-"org": "무역투자24",
-"cat": "수출",
-"es": null,
-"ee": null,
-"rs": "2026-12-07",
-"re": "2026-12-18",
-"pd": "2026-12-08",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069959"
-},
 {
 "id": "EVEN_000000000069981",
 "t": "[전국] 파이썬과 AI 코딩 에이전트 기반 제조 AI 실무 교육",
@@ -29,34 +15,6 @@
 "re": "2026-12-20",
 "pd": "2026-12-15",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069981"
-},
-{
-"id": "EVEN_000000000069993",
-"t": "[전국] 2026년 울산스타트업허브 비즈니스데이 참가자 모집",
-"type": "교육",
-"area": "울산",
-"org": "울산창조경제혁신센터",
-"cat": "인력",
-"es": null,
-"ee": null,
-"rs": "2026-12-18",
-"re": "2026-12-18",
-"pd": "2026-12-17",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069993"
-},
-{
-"id": "EVEN_000000000069979",
-"t": "[전국] 정보보호 공시 의무대상 확대 권역별(부산ㆍ대구) 순회 설명회 개최 안내",
-"type": "사업설명회",
-"area": "부산",
-"org": "정보보호 공시 종합 포털",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": "2026-12-18",
-"re": "2026-12-18",
-"pd": "2026-12-14",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069979"
 },
 {
 "id": "EVEN_000000000069987",
@@ -185,6 +143,34 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069930"
 },
 {
+"id": "EVEN_000000000069996",
+"t": "[전국] 사용적합성 실습교육 희망 기업 모집 안내",
+"type": "교육",
+"area": "경기",
+"org": "범부처통합헬스케어협회",
+"cat": "경영",
+"es": null,
+"ee": null,
+"rs": null,
+"re": null,
+"pd": "2026-12-18",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069996"
+},
+{
+"id": "EVEN_000000000069995",
+"t": "[경기] AI 전환 시대, 경기북부 여성 일자리의 미래와 대응 전략 포럼 개최 알림",
+"type": "세미나/포럼",
+"area": "경기",
+"org": "경기테크노파크",
+"cat": "경영",
+"es": null,
+"ee": null,
+"rs": null,
+"re": null,
+"pd": "2026-12-18",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069995"
+},
+{
 "id": "EVEN_000000000069991",
 "t": "[전국] 소상공인 AI+ 페스타 참가 안내(2026년 혁신 소상공인 AI활용지원 사업)",
 "type": "기타",
@@ -225,20 +211,6 @@
 "re": null,
 "pd": "2026-12-16",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069988"
-},
-{
-"id": "EVEN_000000000069983",
-"t": "[전국] 2026년 5ㆍ6회 독서경영 우수 직장 인증 특별 저자특강(북콘서트) 및 실무자 네트워킹 신청 안내",
-"type": "기타",
-"area": "서울",
-"org": "독서경영우수직장",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-12-15",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069983"
 },
 {
 "id": "EVEN_000000000069982",
@@ -295,34 +267,6 @@
 "re": null,
 "pd": "2026-12-10",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069971"
-},
-{
-"id": "EVEN_000000000069957",
-"t": "[서울ㆍ인천ㆍ경기] 2026년 AI시대 소상공인협동조합 비즈니스 혁신 네트워킹 안내",
-"type": "세미나/포럼",
-"area": "서울",
-"org": "한국협동조합창업경영지원센터",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-12-08",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069957"
-},
-{
-"id": "EVEN_000000000069945",
-"t": "[전국] 2026년 로봇활용 제조혁신 지원사업 지역별 설명회 개최 안내",
-"type": "사업설명회",
-"area": "경기",
-"org": "한국로봇산업진흥원",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-12-03",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069945"
 },
 {
 "id": "EVEN_000000000069916",
