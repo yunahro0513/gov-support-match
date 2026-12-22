@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-22 18:00",
-"count": 33,
+"updated": "2026-12-23 08:00",
+"count": 26,
 "items": [
 {
 "id": "EVEN_000000000070001",
@@ -15,20 +15,6 @@
 "re": "2027-01-08",
 "pd": "2026-12-22",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070001"
-},
-{
-"id": "EVEN_000000000069990",
-"t": "[전국] 2027년 원전기업 교육ㆍ지원사업 사전 안내 및 SMR 세제지원 설명회 개최",
-"type": "사업설명회",
-"area": "서울",
-"org": "한국원자력산업협회",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": "2026-12-22",
-"re": "2026-12-22",
-"pd": "2026-12-17",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069990"
 },
 {
 "id": "EVEN_000000000069994",
@@ -143,34 +129,6 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069996"
 },
 {
-"id": "EVEN_000000000069995",
-"t": "[경기] AI 전환 시대, 경기북부 여성 일자리의 미래와 대응 전략 포럼 개최 알림",
-"type": "세미나/포럼",
-"area": "경기",
-"org": "경기테크노파크",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-12-18",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069995"
-},
-{
-"id": "EVEN_000000000069991",
-"t": "[전국] 소상공인 AI+ 페스타 참가 안내(2026년 혁신 소상공인 AI활용지원 사업)",
-"type": "기타",
-"area": "서울",
-"org": "소상공인 AI+ 페스타",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-12-17",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069991"
-},
-{
 "id": "EVEN_000000000069989",
 "t": "[경기] 2027년 연말정산교육 개최 안내",
 "type": "교육",
@@ -183,20 +141,6 @@
 "re": null,
 "pd": "2026-12-17",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069989"
-},
-{
-"id": "EVEN_000000000069988",
-"t": "[전국] 2026년 2차 글로벌 탄소무역규제 대응 설명회 개최 안내",
-"type": "기타",
-"area": "서울",
-"org": "국제환경규제 사전대응 지원시스템",
-"cat": "수출",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-12-16",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069988"
 },
 {
 "id": "EVEN_000000000069982",
@@ -225,48 +169,6 @@
 "re": null,
 "pd": "2026-12-14",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069980"
-},
-{
-"id": "EVEN_000000000069975",
-"t": "[경기] 성남시 스마트도시 특화단지 조성사업 사업설명회 개최",
-"type": "사업설명회",
-"area": "경기",
-"org": "성남산업진흥원",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-12-11",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069975"
-},
-{
-"id": "EVEN_000000000069971",
-"t": "[전국] 산림과학기술 출연R&D 투자방향 설명회 참가자 모집",
-"type": "사업설명회",
-"area": "대전",
-"org": "한국임업진흥원",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-12-10",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069971"
-},
-{
-"id": "EVEN_000000000069916",
-"t": "[전국] EU 주요 수출규제 및 대응방안 세미나 및 상담회 개최 안내",
-"type": "세미나/포럼",
-"area": "서울",
-"org": "한국화학융합시험연구원",
-"cat": "수출",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-11-27",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069916"
 },
 {
 "id": "EVEN_000000000069206",
