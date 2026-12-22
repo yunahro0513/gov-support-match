@@ -1,7 +1,21 @@
 {
-"updated": "2026-12-22 13:05",
-"count": 30,
+"updated": "2026-12-22 18:00",
+"count": 33,
 "items": [
+{
+"id": "EVEN_000000000070001",
+"t": "[전국] 인천디자인교육센터 1월 AI 기반 디자인 전략 기획 실무 교육생 모집 안내",
+"type": "교육",
+"area": "인천",
+"org": "인천테크노파크",
+"cat": "인력",
+"es": null,
+"ee": null,
+"rs": "2026-12-22",
+"re": "2027-01-08",
+"pd": "2026-12-22",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070001"
+},
 {
 "id": "EVEN_000000000069990",
 "t": "[전국] 2027년 원전기업 교육ㆍ지원사업 사전 안내 및 SMR 세제지원 설명회 개최",
@@ -45,6 +59,20 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069992"
 },
 {
+"id": "EVEN_000000000069999",
+"t": "[대전] 2026년 귀속 연말정산 설명회",
+"type": "교육",
+"area": "대전",
+"org": "대전상공회의소",
+"cat": "인력",
+"es": null,
+"ee": null,
+"rs": "2026-12-31",
+"re": "2026-12-31",
+"pd": "2026-12-22",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069999"
+},
+{
 "id": "EVEN_000000000069986",
 "t": "[경남] 김해시 제211차 김해경제포럼(1월) 개최 안내",
 "type": "세미나/포럼",
@@ -85,6 +113,20 @@
 "re": "2027-06-18",
 "pd": "2026-12-01",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069930"
+},
+{
+"id": "EVEN_000000000070000",
+"t": "[전국] 인천디자인교육센터 1월 재직자 무료 디자인교육 안내",
+"type": "교육",
+"area": "인천",
+"org": "인천테크노파크",
+"cat": "인력",
+"es": null,
+"ee": null,
+"rs": null,
+"re": null,
+"pd": "2026-12-22",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070000"
 },
 {
 "id": "EVEN_000000000069996",
