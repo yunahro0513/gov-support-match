@@ -1,7 +1,21 @@
 {
-"updated": "2026-12-23 12:33",
-"count": 26,
+"updated": "2026-12-23 18:00",
+"count": 28,
 "items": [
+{
+"id": "EVEN_000000000070003",
+"t": "[전국] 2026년 아산시 벤처브릿지 오픈이노베이션 2회차 참가 기업 모집",
+"type": "기타",
+"area": "충남",
+"org": "2026년 벤처브릿지 오픈이노베이션 tally 폼",
+"cat": "창업",
+"es": null,
+"ee": null,
+"rs": "2026-12-21",
+"re": "2026-12-31",
+"pd": "2026-12-23",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070003"
+},
 {
 "id": "EVEN_000000000070001",
 "t": "[전국] 인천디자인교육센터 1월 AI 기반 디자인 전략 기획 실무 교육생 모집 안내",
@@ -99,6 +113,20 @@
 "re": "2027-06-18",
 "pd": "2026-12-01",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069930"
+},
+{
+"id": "EVEN_000000000070002",
+"t": "[전국] 제약바이오 신흥시장(중동ㆍ중남미) 온라인 상담회",
+"type": "수출상담회",
+"area": "전국",
+"org": "무역투자24",
+"cat": "수출",
+"es": null,
+"ee": null,
+"rs": null,
+"re": null,
+"pd": "2026-12-23",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070002"
 },
 {
 "id": "EVEN_000000000070000",
