@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-24 12:38",
-"count": 28,
+"updated": "2026-12-24 18:00",
+"count": 31,
 "items": [
 {
 "id": "EVEN_000000000070003",
@@ -29,6 +29,48 @@
 "re": "2027-01-08",
 "pd": "2026-12-22",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070001"
+},
+{
+"id": "EVEN_000000000070005",
+"t": "[경기] 부천시 2027년 중소기업 지원정책 종합설명회 개최 안내",
+"type": "사업설명회",
+"area": "경기",
+"org": "부천산업진흥원",
+"cat": "경영",
+"es": null,
+"ee": null,
+"rs": "2026-12-23",
+"re": "2027-01-19",
+"pd": "2026-12-24",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070005"
+},
+{
+"id": "EVEN_000000000070004",
+"t": "[전북] 2027년 1차 마을기업 설립 전(입문) 교육 공동체 모집",
+"type": "교육",
+"area": "전북",
+"org": "전북특별자치도경제통상진흥원",
+"cat": "경영",
+"es": null,
+"ee": null,
+"rs": "2026-12-23",
+"re": "2026-12-29",
+"pd": "2026-12-24",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070004"
+},
+{
+"id": "EVEN_000000000070006",
+"t": "[전국] 2027년 글로벌 통상환경 및 지원사업 설명회",
+"type": "사업설명회",
+"area": "서울",
+"org": "무역투자24",
+"cat": "수출",
+"es": null,
+"ee": null,
+"rs": "2026-12-28",
+"re": "2027-01-13",
+"pd": "2026-12-24",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070006"
 },
 {
 "id": "EVEN_000000000069994",
