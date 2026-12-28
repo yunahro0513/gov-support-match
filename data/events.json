@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-28 12:10",
-"count": 31,
+"updated": "2026-12-28 18:00",
+"count": 35,
 "items": [
 {
 "id": "EVEN_000000000070003",
@@ -31,6 +31,20 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070001"
 },
 {
+"id": "EVEN_000000000070008",
+"t": "[부산] 제2회 Boost-Up 창업캠프 참가 팀 모집",
+"type": "교육@기타",
+"area": "부산",
+"org": "부산창업포털",
+"cat": "창업",
+"es": null,
+"ee": null,
+"rs": "2026-12-23",
+"re": "2027-01-04",
+"pd": "2026-12-28",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070008"
+},
+{
 "id": "EVEN_000000000070005",
 "t": "[경기] 부천시 2027년 중소기업 지원정책 종합설명회 개최 안내",
 "type": "사업설명회",
@@ -57,6 +71,20 @@
 "re": "2026-12-29",
 "pd": "2026-12-24",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070004"
+},
+{
+"id": "EVEN_000000000070007",
+"t": "[전북] 2027년 중소기업 수출지원시책 설명회",
+"type": "사업설명회",
+"area": "전국",
+"org": "전북특별자치도 수출통합지원시스템",
+"cat": "수출",
+"es": null,
+"ee": null,
+"rs": "2026-12-24",
+"re": "2027-01-07",
+"pd": "2026-12-28",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070007"
 },
 {
 "id": "EVEN_000000000070006",
@@ -141,6 +169,34 @@
 "re": "2027-01-05",
 "pd": "2026-12-08",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069955"
+},
+{
+"id": "EVEN_000000000070010",
+"t": "[전국] 제10차 국내 공장심사 준비과정 공정관리 실무 및 사내표준화 실무 교육 안내",
+"type": "교육",
+"area": "서울",
+"org": "한국물기술인증원",
+"cat": "인력",
+"es": null,
+"ee": null,
+"rs": "2027-01-12",
+"re": "2027-01-12",
+"pd": "2026-12-28",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070010"
+},
+{
+"id": "EVEN_000000000070009",
+"t": "[대전] 중소ㆍ중견기업 법무역량 강화 설명회 참가기업 모집",
+"type": "교육",
+"area": "대전",
+"org": "대전상공회의소",
+"cat": "경영",
+"es": null,
+"ee": null,
+"rs": "2027-01-15",
+"re": "2027-01-15",
+"pd": "2026-12-28",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070009"
 },
 {
 "id": "EVEN_000000000069930",
