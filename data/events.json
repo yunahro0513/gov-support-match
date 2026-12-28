@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-28 18:00",
-"count": 35,
+"updated": "2026-12-29 05:16",
+"count": 33,
 "items": [
 {
 "id": "EVEN_000000000070003",
@@ -99,34 +99,6 @@
 "re": "2027-01-13",
 "pd": "2026-12-24",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070006"
-},
-{
-"id": "EVEN_000000000069994",
-"t": "[전국] 2026년 2차 용인ㆍ화성 AI무역지원센터 합동 심화 교육",
-"type": "교육",
-"area": "경기",
-"org": "무역투자24",
-"cat": "인력",
-"es": null,
-"ee": null,
-"rs": "2026-12-28",
-"re": "2026-12-28",
-"pd": "2026-12-17",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069994"
-},
-{
-"id": "EVEN_000000000069992",
-"t": "[강원] 강원특별자치도 글로컬 MD 초청 상담회 참가기업 모집 안내",
-"type": "수출상담회",
-"area": "강원",
-"org": "강원특별자치도수출기업서포트",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": "2026-12-28",
-"re": "2026-12-28",
-"pd": "2026-12-17",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069992"
 },
 {
 "id": "EVEN_000000000069999",
