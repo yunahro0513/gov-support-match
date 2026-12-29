@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-29 05:16",
-"count": 33,
+"updated": "2026-12-30 02:28",
+"count": 35,
 "items": [
 {
 "id": "EVEN_000000000070003",
@@ -59,20 +59,6 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070005"
 },
 {
-"id": "EVEN_000000000070004",
-"t": "[전북] 2027년 1차 마을기업 설립 전(입문) 교육 공동체 모집",
-"type": "교육",
-"area": "전북",
-"org": "전북특별자치도경제통상진흥원",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": "2026-12-23",
-"re": "2026-12-29",
-"pd": "2026-12-24",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070004"
-},
-{
 "id": "EVEN_000000000070007",
 "t": "[전북] 2027년 중소기업 수출지원시책 설명회",
 "type": "사업설명회",
@@ -87,6 +73,34 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070007"
 },
 {
+"id": "EVEN_000000000070012",
+"t": "[전남광주] 2026년 예비창업패키지 AIㆍAX실증 교육 프로그램 모집",
+"type": "교육",
+"area": "광주",
+"org": "전남창조경제혁신센터",
+"cat": "창업",
+"es": null,
+"ee": null,
+"rs": "2026-12-28",
+"re": "2027-01-07",
+"pd": "2026-12-29",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070012"
+},
+{
+"id": "EVEN_000000000070011",
+"t": "[전국] 2027년 달라지는 미국 수입신고 및 관세환급 절차 웨비나",
+"type": "세미나/포럼",
+"area": "전국",
+"org": "무역투자24",
+"cat": "수출",
+"es": null,
+"ee": null,
+"rs": "2026-12-28",
+"re": "2027-01-05",
+"pd": "2026-12-29",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070011"
+},
+{
 "id": "EVEN_000000000070006",
 "t": "[전국] 2027년 글로벌 통상환경 및 지원사업 설명회",
 "type": "사업설명회",
@@ -99,6 +113,20 @@
 "re": "2027-01-13",
 "pd": "2026-12-24",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070006"
+},
+{
+"id": "EVEN_000000000070013",
+"t": "[전국] 인천디자인교육센터 1월 AI 에이전트 기반 디자인 리서치 대시보드 구축 실무",
+"type": "교육",
+"area": "인천",
+"org": "인천테크노파크",
+"cat": "인력",
+"es": null,
+"ee": null,
+"rs": "2026-12-29",
+"re": "2027-01-15",
+"pd": "2026-12-29",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070013"
 },
 {
 "id": "EVEN_000000000069999",
