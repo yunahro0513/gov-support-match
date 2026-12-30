@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-30 12:41",
-"count": 35,
+"updated": "2026-12-30 18:00",
+"count": 37,
 "items": [
 {
 "id": "EVEN_000000000070003",
@@ -171,6 +171,20 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069955"
 },
 {
+"id": "EVEN_000000000070016",
+"t": "[강원] 글로컬 MD 초청 상담회 참가기업 추가모집 공고",
+"type": "수출상담회",
+"area": "강원",
+"org": "강원특별자치도경제진흥원",
+"cat": "수출",
+"es": null,
+"ee": null,
+"rs": "2027-01-10",
+"re": "2027-01-10",
+"pd": "2026-12-30",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070016"
+},
+{
 "id": "EVEN_000000000070010",
 "t": "[전국] 제10차 국내 공장심사 준비과정 공정관리 실무 및 사내표준화 실무 교육 안내",
 "type": "교육",
@@ -211,6 +225,20 @@
 "re": "2027-06-18",
 "pd": "2026-12-01",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069930"
+},
+{
+"id": "EVEN_000000000070014",
+"t": "[전국] 2026년 물 분야 국제개발협력 재원별 교육생 모집(물기업 재직자 역량강화 사업)",
+"type": "교육",
+"area": "서울",
+"org": "유네스코 물 안보 국제연구교육센터",
+"cat": "인력",
+"es": null,
+"ee": null,
+"rs": null,
+"re": null,
+"pd": "2026-12-30",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070014"
 },
 {
 "id": "EVEN_000000000070002",
