@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-31 08:00",
-"count": 37,
+"updated": "2026-12-31 18:00",
+"count": 42,
 "items": [
 {
 "id": "EVEN_000000000070003",
@@ -171,6 +171,20 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069955"
 },
 {
+"id": "EVEN_000000000070020",
+"t": "[대전ㆍ세종ㆍ충남ㆍ충북] 2026년 AI X Solution 로컬창업 IR경진대회 개최 및 신청 안내",
+"type": "기타",
+"area": "대전",
+"org": "국립공주대학교",
+"cat": "창업",
+"es": null,
+"ee": null,
+"rs": "2027-01-10",
+"re": "2027-01-10",
+"pd": "2026-12-31",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070020"
+},
+{
 "id": "EVEN_000000000070016",
 "t": "[강원] 글로컬 MD 초청 상담회 참가기업 추가모집 공고",
 "type": "수출상담회",
@@ -183,6 +197,34 @@
 "re": "2027-01-10",
 "pd": "2026-12-30",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070016"
+},
+{
+"id": "EVEN_000000000070019",
+"t": "[부산ㆍ울산ㆍ경남] READY TO 2027 마일스톤 설계 밋업",
+"type": "세미나/포럼",
+"area": "부산",
+"org": "부산대학교 산학협력단",
+"cat": "창업",
+"es": null,
+"ee": null,
+"rs": "2027-01-11",
+"re": "2027-01-11",
+"pd": "2026-12-31",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070019"
+},
+{
+"id": "EVEN_000000000070021",
+"t": "[전국] 2027년 개방협력형 기술개발사업(기술이전사업화) 사업설명회 개최",
+"type": "사업설명회",
+"area": "서울",
+"org": "서울테크노파크",
+"cat": "경영",
+"es": null,
+"ee": null,
+"rs": "2027-01-12",
+"re": "2027-01-12",
+"pd": "2026-12-31",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070021"
 },
 {
 "id": "EVEN_000000000070010",
@@ -225,6 +267,34 @@
 "re": "2027-06-18",
 "pd": "2026-12-01",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069930"
+},
+{
+"id": "EVEN_000000000070018",
+"t": "[전국] 2027년 방위력개선 및 방산육성지원사업 통합 설명회 개최 안내",
+"type": "사업설명회",
+"area": "경기",
+"org": "한국방위산업진흥회",
+"cat": "경영",
+"es": null,
+"ee": null,
+"rs": null,
+"re": null,
+"pd": "2026-12-31",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070018"
+},
+{
+"id": "EVEN_000000000070017",
+"t": "[전남광주] 기업 수요 맞춤형 모빌리티제조 R&D 연계 AI 융합 실증 프로젝트 교육 안내",
+"type": "교육",
+"area": "광주",
+"org": "한국생산기술연구원",
+"cat": "인력",
+"es": null,
+"ee": null,
+"rs": null,
+"re": null,
+"pd": "2026-12-31",
+"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070017"
 },
 {
 "id": "EVEN_000000000070014",
