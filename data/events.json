@@ -1,21 +1,7 @@
 {
-"updated": "2026-12-31 18:00",
-"count": 42,
+"updated": "2027-01-01 02:27",
+"count": 35,
 "items": [
-{
-"id": "EVEN_000000000070003",
-"t": "[전국] 2026년 아산시 벤처브릿지 오픈이노베이션 2회차 참가 기업 모집",
-"type": "기타",
-"area": "충남",
-"org": "2026년 벤처브릿지 오픈이노베이션 tally 폼",
-"cat": "창업",
-"es": null,
-"ee": null,
-"rs": "2026-12-21",
-"re": "2026-12-31",
-"pd": "2026-12-23",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070003"
-},
 {
 "id": "EVEN_000000000070001",
 "t": "[전국] 인천디자인교육센터 1월 AI 기반 디자인 전략 기획 실무 교육생 모집 안내",
@@ -127,20 +113,6 @@
 "re": "2027-01-15",
 "pd": "2026-12-29",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070013"
-},
-{
-"id": "EVEN_000000000069999",
-"t": "[대전] 2026년 귀속 연말정산 설명회",
-"type": "교육",
-"area": "대전",
-"org": "대전상공회의소",
-"cat": "인력",
-"es": null,
-"ee": null,
-"rs": "2026-12-31",
-"re": "2026-12-31",
-"pd": "2026-12-22",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069999"
 },
 {
 "id": "EVEN_000000000069986",
@@ -409,34 +381,6 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069206"
 },
 {
-"id": "EVEN_000000000069102",
-"t": "[비수도권] 2026년 재직자 AI 실무 교육 안내 및 교육생 모집",
-"type": "교육",
-"area": "전국",
-"org": "한국팹리스산업협회",
-"cat": "인력",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-07-31",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069102"
-},
-{
-"id": "EVEN_000000000069076",
-"t": "[서울] 2026년 하반기 사회적경제기업 찾아가는 회계ㆍ세무 서비스 참여기업 모집",
-"type": "기타",
-"area": "서울",
-"org": "서울특별시사회적경제지원센터",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-07-29",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069076"
-},
-{
 "id": "EVEN_000000000068756",
 "t": "[전국] 2026년 WORK.AI 재직자 AI 교육사업 참여자 모집",
 "type": "교육",
@@ -449,20 +393,6 @@
 "re": null,
 "pd": "2026-06-16",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000068756"
-},
-{
-"id": "EVEN_000000000068602",
-"t": "[전국] 2026년 기업의 지식재산(IP) 경쟁력 강화 온라인 교육 안내",
-"type": "교육",
-"area": "전국",
-"org": "한국발명진흥회",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-05-20",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000068602"
 },
 {
 "id": "EVEN_000000000068396",
@@ -507,20 +437,6 @@
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000068316"
 },
 {
-"id": "EVEN_000000000068276",
-"t": "[경북] 2026년 찾아가는 FTA 활용 교육 개최 안내",
-"type": "교육",
-"area": "경북",
-"org": "구미상공회의소",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-03-18",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000068276"
-},
-{
 "id": "EVEN_000000000068255",
 "t": "[경기] 평택시 2026년 찾아가는 기업지원 설명회 모집",
 "type": "사업설명회",
@@ -561,20 +477,6 @@
 "re": null,
 "pd": "2026-02-02",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000067991"
-},
-{
-"id": "EVEN_000000000067958",
-"t": "[전국] 바이오융합교육센터 재직자 교육 훈련생ㆍ기업 모집 공고(국가인적자원개발컨소시엄)",
-"type": "교육",
-"area": "전북",
-"org": "전북바이오융합산업진흥원",
-"cat": "인력",
-"es": null,
-"ee": null,
-"rs": null,
-"re": null,
-"pd": "2026-01-26",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000067958"
 },
 {
 "id": "EVEN_000000000067871",
