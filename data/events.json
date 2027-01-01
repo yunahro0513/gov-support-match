@@ -1,6 +1,6 @@
 {
-"updated": "2027-01-01 18:00",
-"count": 35,
+"updated": "2027-01-02 02:39",
+"count": 34,
 "items": [
 {
 "id": "EVEN_000000000070001",
@@ -113,20 +113,6 @@
 "re": "2027-01-15",
 "pd": "2026-12-29",
 "u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000070013"
-},
-{
-"id": "EVEN_000000000069986",
-"t": "[경남] 김해시 제211차 김해경제포럼(1월) 개최 안내",
-"type": "세미나/포럼",
-"area": "경남",
-"org": "김해상공회의소",
-"cat": "경영",
-"es": null,
-"ee": null,
-"rs": "2027-01-01",
-"re": "2027-01-01",
-"pd": "2026-12-16",
-"u": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C127/AX/210/view.do?eventInfoId=EVEN_000000000069986"
 },
 {
 "id": "EVEN_000000000069955",
